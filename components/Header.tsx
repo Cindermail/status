@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { pageConfig } from '@/uptime.config'
 import { useTranslation } from 'react-i18next'
 
@@ -7,10 +8,10 @@ export default function Header({ style }: { style?: React.CSSProperties }) {
 
   return (
     <header className="cm-wrap cm-header" style={style}>
-      <a className="cm-brand" href="/">
+      <Link className="cm-brand" href="/">
         <img src={pageConfig.logo} alt="" />
         {pageConfig.title}
-      </a>
+      </Link>
       <nav className="cm-links">
         {links.map((link) => (
           <a key={link.link} href={link.link} target={link.link.startsWith('/') ? undefined : '_blank'} rel="noopener">
