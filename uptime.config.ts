@@ -4,7 +4,8 @@ import { MaintenanceConfig, PageConfig, WorkerConfig } from './types/config'
 
 const pageConfig: PageConfig = {
   title: 'Cindermail Status',
-  logo: '/logo.png',
+  logo: 'https://assets.cindermail.xyz/icon-tp.png',
+  favicon: 'https://assets.cindermail.xyz/icon-tp.png',
   links: [
     { link: 'https://cindermail.xyz', label: 'cindermail.xyz' },
     { link: 'https://cindermail.xyz/docs', label: 'Docs' },
