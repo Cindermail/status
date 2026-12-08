@@ -1,6 +1,5 @@
 import { MaintenanceConfig, MonitorTarget } from '@/types/config'
-import { Center, Container, Title, Collapse, Button, Box } from '@mantine/core'
-import { IconCircleCheck, IconAlertCircle, IconPlus, IconMinus } from '@tabler/icons-react'
+import { Container, Title, Collapse } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import MaintenanceAlert from './MaintenanceAlert'
 import { pageConfig } from '@/uptime.config'
@@ -30,14 +29,12 @@ export default function OverallStatus({
   let groupedMonitor = (group && Object.keys(group).length > 0) || false
 
   let statusString = ''
-  let icon = <IconAlertCircle style={{ width: 64, height: 64, color: '#b91c1c' }} />
   if (state.overallUp === 0 && state.overallDown === 0) {
     statusString = t('No data yet')
   } else if (state.overallUp === 0) {
     statusString = t('All systems not operational')
   } else if (state.overallDown === 0) {
     statusString = t('All systems operational')
-    icon = <IconCircleCheck style={{ width: 64, height: 64, color: '#059669' }} />
   } else {
     statusString = t('Some systems not operational', {
       down: state.overallDown,
@@ -85,18 +82,22 @@ export default function OverallStatus({
       ),
     }))
 
+  const tone = state.overallDown === 0 && state.overallUp > 0 ? 'up' : state.overallDown > 0 ? 'down' : ''
+
   return (
-    <Container size="md" mt="xl">
-      <Center>{icon}</Center>
-      <Title mt="sm" style={{ textAlign: 'center' }} order={1}>
-        {statusString}
-      </Title>
-      <Title mt="sm" style={{ textAlign: 'center', color: '#70778c' }} order={5}>
-        {t('Last updated on', {
-          date: new Date(state.lastUpdate * 1000).toLocaleString(),
-          seconds: currentTime - state.lastUpdate,
-        })}
-      </Title>
+    <Container size="md" mt={0} px={0}>
+      <div className={`cm-wrap cm-banner ${tone}`}>
+        <span className="cm-pulse" />
+        <div>
+          <h1>{statusString}</h1>
+          <p>
+            {t('Last updated on', {
+              date: new Date(state.lastUpdate * 1000).toLocaleString(),
+              seconds: currentTime - state.lastUpdate,
+            })}
+          </p>
+        </div>
+      </div>
 
       {/* Upcoming Maintenance */}
       {upcomingMaintenances.length > 0 && (

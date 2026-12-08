@@ -9,6 +9,7 @@ import MonitorList from '@/components/MonitorList'
 import { Center, Text } from '@mantine/core'
 import MonitorDetail from '@/components/MonitorDetail'
 import Footer from '@/components/Footer'
+import Totals from '@/components/Totals'
 import { useTranslation } from 'react-i18next'
 import { CompactedMonitorStateWrapper, getFromStore } from '@/worker/src/store'
 
@@ -62,6 +63,7 @@ export default function Home({
           </div>
         )}
 
+        <Totals />
         <Footer />
       </main>
     </>
@@ -79,11 +81,11 @@ export async function getServerSideProps() {
       id: monitor.id,
       name: monitor.name,
       // @ts-ignore
-      tooltip: monitor?.tooltip,
+      tooltip: monitor?.tooltip ?? null,
       // @ts-ignore
-      statusPageLink: monitor?.statusPageLink,
+      statusPageLink: monitor?.statusPageLink ?? null,
       // @ts-ignore
-      hideLatencyChart: monitor?.hideLatencyChart,
+      hideLatencyChart: monitor?.hideLatencyChart ?? null,
     }
   })
 

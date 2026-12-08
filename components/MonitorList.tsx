@@ -1,5 +1,5 @@
 import { MonitorState, MonitorTarget } from '@/types/config'
-import { Accordion, Card, Center, Text } from '@mantine/core'
+import { Accordion, Card, Text } from '@mantine/core'
 import MonitorDetail from './MonitorDetail'
 import { pageConfig } from '@/uptime.config'
 import { useEffect, useState } from 'react'
@@ -115,19 +115,17 @@ export default function MonitorList({
   }
 
   return (
-    <Center>
+    <div className="cm-wrap">
+      <h2 className="cm-heading">Services</h2>
       <Card
+        className="cm-monitors"
         shadow="sm"
         padding="lg"
         radius="md"
-        ml="md"
-        mr="md"
-        mt="xl"
-        withBorder={!groupedMonitor}
-        style={{ width: groupedMonitor ? '897px' : '865px' }}
+        withBorder
       >
         {content}
       </Card>
-    </Center>
+    </div>
   )
 }
