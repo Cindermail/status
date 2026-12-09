@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // Running totals from the bot. Public numbers: counts only, no addresses.
-const COUNTERS_URL = 'https://cinderbox.yerettehq.workers.dev/counters'
+const COUNTERS_URL = 'https://bot.cindermail.xyz/counters'
 
 const TILES = [
   ['created', 'Addresses created'],
